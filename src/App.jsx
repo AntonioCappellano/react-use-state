@@ -1,3 +1,5 @@
+//importo useState
+import { useState } from "react";
 import "./App.css";
 
 const languages = [
@@ -39,14 +41,22 @@ const languages = [
   },
 ];
 export default function App() {
+  //definisco lo stato
+  const [viewLanguage, setViewLanguage] = useState(languages[0]);
   return (
     <div className="container">
       {languages.map((lang) => (
-        <button key={lang.id}>{lang.title}</button>
+        <button
+          key={lang.id}
+          // al click cambio stato
+          onClick={() => setViewLanguage(lang)}
+        >
+          {lang.title}
+        </button>
       ))}
       <div className="card">
-        <h2>qualcosa</h2>
-        <p>qualcosa</p>
+        <h2>{viewLanguage.title}</h2>
+        <p>{viewLanguage.description}</p>
       </div>
     </div>
   );
