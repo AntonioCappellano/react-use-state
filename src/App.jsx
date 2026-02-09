@@ -1,4 +1,5 @@
 import "./App.css";
+
 const languages = [
   {
     id: 1,
@@ -43,6 +44,10 @@ export default function App() {
       {languages.map((lang) => (
         <button key={lang.id}>{lang.title}</button>
       ))}
+      <div className="card">
+        <h2>qualcosa</h2>
+        <p>qualcosa</p>
+      </div>
     </div>
   );
 }
